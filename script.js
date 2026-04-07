@@ -5,6 +5,20 @@
     document.getElementById('themeToggle').addEventListener('click', toggleTheme);
     document.getElementById('themeToggleSidebar').addEventListener('click', toggleTheme);
 
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const closeSidebar = () => {
+      if (sidebarToggle) sidebarToggle.checked = false;
+    };
+
+    document.querySelectorAll('.sidebar-nav a, .sidebar-contact').forEach((link) => {
+      link.addEventListener('click', closeSidebar);
+    });
+
+    const sidebarOverlay = document.querySelector('.sidebar-overlay');
+    if (sidebarOverlay) {
+      sidebarOverlay.addEventListener('click', closeSidebar);
+    }
+
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
@@ -13,7 +27,7 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     
-const words   = ['website developer', 'designer', 'programmer', 'problem solver', 'creator'];
+const words   = ['developer', 'designer', 'programmer', 'strategist', 'creator'];
 const target  = document.getElementById('typed-word');
 let wordIndex = 0;
 let charIndex = 0;
@@ -54,6 +68,25 @@ typeWriter();
 
 let date = new Date().getFullYear();
 document.querySelector('#year').textContent = date;
+
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleScrollTopBtn = () => {
+  if (!scrollTopBtn) return;
+  if (window.scrollY > 320) {
+    scrollTopBtn.classList.add('is-visible');
+  } else {
+    scrollTopBtn.classList.remove('is-visible');
+  }
+};
+
+window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+toggleScrollTopBtn();
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
 
 
 // SITE PROTECTION 

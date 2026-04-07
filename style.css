@@ -29,7 +29,13 @@ html.dark {
 }
 
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  scrollbar-gutter: stable;
+}
+
+section { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 body {
   font-family: 'DM Sans', sans-serif;
@@ -354,6 +360,9 @@ main { padding-top: var(--nav-h); }
 #typed-word {
   color: var(--blue);
   font-weight: 800;
+  display: inline-block;
+  min-width: 10ch;
+  text-align: left;
 }
 
 .cursor {
@@ -1378,6 +1387,61 @@ html.dark .tool-item svg path[fill="#21759B"] {
   }
 
   .form-submit-row { justify-content: stretch; }
+}
+
+.scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--blue-dark);
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(59,110,245,.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity .25s, transform .25s, background .2s, box-shadow .2s;
+  z-index: 60;
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background: var(--blue-dark);
+  box-shadow: 0 14px 30px rgba(59,110,245,.35);
+}
+
+.scroll-top svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+}
+
+@media (max-width: 480px) {
+  .scroll-top {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .scroll-top {
+    right: 32px;
+    bottom: 32px;
+  }
 }
 
 
